@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crop Doctor Test</title>
+</head>
+<body>
+
+<h1>Crop Doctor</h1>
+
+<input type="file" id="imageInput" accept="image/*">
+<button type="button" onclick="predictDisease()">Predict Disease</button>
+
+<pre id="result"></pre>
+
+<script>
+async function predictDisease() {
+
+    const imageInput = document.getElementById("imageInput");
+    const result = document.getElementById("result");
+
+    if (!imageInput.files.length) {
+        result.textContent = "Please select an image.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("image", imageInput.files[0]);
+
+    result.textContent = "Predicting...";
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8000/marketplace/crop-doctor/",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Token 28d799831c1673b7b1bad5c99e6484d9f54eb67c"
+                },
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        result.textContent = JSON.stringify(data, null, 2);
+
+    } catch (error) {
+        result.textContent = "Error: " + error;
+    }
+}
+</script>
+
+</body>
+</html>
