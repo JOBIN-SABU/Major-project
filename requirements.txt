@@ -1,0 +1,8 @@
+Django>=6.1,<6.2
+djangorestframework>=3.16
+django-cors-headers>=4.9
+mysqlclient>=2.2
+python-dotenv>=1.1
+Pillow>=12
+tensorflow>=2.20
+requests>=2.32
