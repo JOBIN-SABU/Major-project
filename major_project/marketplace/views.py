@@ -33,7 +33,11 @@ class SignupAPIView(APIView):
         if serializer.is_valid():
             user = serializer.save()
             token, _ = Token.objects.get_or_create(user=user)
-            return Response({'token': token.key, 'username': user.username}, status=201)
+            return Response({
+                'token': token.key,
+                'username': user.username,
+                'role': user.profile.role,
+            }, status=201)
         return Response(serializer.errors, status=400)
 
 
@@ -46,7 +50,11 @@ class LoginAPIView(APIView):
         user = authenticate(username=username, password=password)
         if user:
             token, _ = Token.objects.get_or_create(user=user)
-            return Response({'token': token.key, 'username': user.username})
+            return Response({
+                'token': token.key,
+                'username': user.username,
+                'role': user.profile.role,
+            })
         return Response({'error': 'Invalid credentials'}, status=400)
 
 
